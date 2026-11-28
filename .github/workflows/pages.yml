@@ -6,6 +6,9 @@ on:
       - src/**
       - scripts/build.cjs
       - scripts/refresh-feed.cjs
+      - scripts/refresh-catalog.cjs
+      - scripts/check-catalog.cjs
+      - scripts/check-live.cjs
       - scripts/check-feed.cjs
       - scripts/check.cjs
       - index.html
@@ -42,6 +45,8 @@ jobs:
           node scripts/build.cjs
           node scripts/check.cjs
           node scripts/check-feed.cjs
+          node scripts/refresh-catalog.cjs
+          node scripts/check-catalog.cjs
           node scripts/refresh-feed.cjs
           node scripts/build.cjs --embed-feed
           node scripts/check.cjs --directory
@@ -51,6 +56,8 @@ jobs:
           path: |
             index.html
             journal-feed.json
+            catalog.html
+            catalog-data.js
   publish:
     if: github.ref_name == github.event.repository.default_branch
     runs-on: ubuntu-latest
@@ -76,6 +83,11 @@ jobs:
           if git cat-file -e origin/gh-pages:journal-feed.json; then
             git show origin/gh-pages:journal-feed.json > journal-feed.json
           fi
+          if git cat-file -e origin/gh-pages:catalog-data.js; then
+            git show origin/gh-pages:catalog-data.js > catalog-data.js
+          fi
+          node scripts/refresh-catalog.cjs
+          node scripts/check-catalog.cjs
           node scripts/refresh-feed.cjs
       - name: Update the website branch
         run: |
@@ -83,8 +95,9 @@ jobs:
           git worktree add --detach "$site" origin/gh-pages
           cp index.html "$site/index.html"
           cp journal-feed.json "$site/journal-feed.json"
+          cp catalog.html catalog-data.js "$site/"
           touch "$site/.nojekyll"
-          git -C "$site" add -- index.html journal-feed.json .nojekyll
+          git -C "$site" add -- index.html journal-feed.json catalog.html catalog-data.js .nojekyll
           if ! git -C "$site" diff --cached --quiet; then
             git -C "$site" -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Publish Field Atlas dashboard'
             git -C "$site" push origin HEAD:refs/heads/gh-pages
@@ -93,3 +106,9 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds" --silent
+      - name: Verify public website and data
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          url=$(gh api "repos/$GITHUB_REPOSITORY/pages" --jq '.html_url')
+          node scripts/check-live.cjs "$url"

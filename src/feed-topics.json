@@ -5,7 +5,9 @@
     "queries": [
       "geographic information systems",
       "geospatial analysis",
-      "GeoAI"
+      "GeoAI",
+      "spatial analysis",
+      "geoinformatics"
     ]
   },
   {
@@ -14,7 +16,9 @@
     "queries": [
       "remote sensing",
       "earth observation",
-      "satellite imagery"
+      "satellite imagery",
+      "LiDAR mapping",
+      "synthetic aperture radar"
     ]
   },
   {
@@ -23,7 +27,8 @@
     "queries": [
       "catchment hydrology",
       "groundwater",
-      "streamflow"
+      "streamflow",
+      "watershed hydrology"
     ]
   },
   {
@@ -32,7 +37,8 @@
     "queries": [
       "ecohydrology",
       "ecohydrological",
-      "vegetation water interactions"
+      "vegetation water interactions",
+      "plant water relations"
     ]
   },
   {
@@ -40,7 +46,8 @@
     "label": "Hydrological modelling",
     "queries": [
       "hydrological modeling",
-      "rainfall runoff model"
+      "rainfall runoff model",
+      "hydrological forecasting"
     ]
   },
   {
@@ -49,7 +56,8 @@
     "queries": [
       "hydraulic modelling flood",
       "hydrodynamic modeling river",
-      "flood inundation model"
+      "flood inundation model",
+      "river hydraulics"
     ]
   }
 ]

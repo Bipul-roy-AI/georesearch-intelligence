@@ -123,6 +123,8 @@ function createJournalFeed({ node, button, link, load, store, isSaved, toggleSav
     get('feedTitle').textContent = browsing ? (view === 'journals' ? 'Journals' : 'Publishers') : 'Recent papers';
     get('journalControl').hidden = browsing;
     get('directorySearchControl').hidden = !browsing;
+    get('catalogueLink').hidden = !browsing;
+    get('catalogueTarget').href = view === 'publishers' ? './catalog.html#publishers' : './catalog.html';
     get('publicationSearch').placeholder = view === 'journals' ? 'Journal or publisher name' : 'Publisher or journal name';
     get('publisherScope').hidden = !publisher;
     get('publisherScopeName').textContent = publisher?.name || '';

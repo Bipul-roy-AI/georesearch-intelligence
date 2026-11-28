@@ -7,7 +7,8 @@ A free dashboard for searching and tracking journal literature across GIS, remot
 ## Functions
 
 - **Explore** — search 50 literature sources (41 live integrations: Crossref, OpenAlex, PubMed, Europe PMC, DOAJ, Scopus, Web of Science, and more) by topic, DOI or ISSN.
-- **Feed** — browse recent papers by subject or journal, follow journals in this browser and save papers. The daily collector searches Crossref and OpenAlex across publishers without a journal whitelist. Each query samples up to 300 results from the past 14 days, and the feed keeps retrieved papers for 60 days. Set the optional Actions secret `OPENALEX_API_KEY` if needed for OpenAlex access. Run `node scripts/refresh-feed.cjs` to refresh locally.
+- **Feed** — browse recent papers by subject or journal, follow journals in this browser and save papers. The daily collector searches Crossref and OpenAlex across publishers without a journal whitelist. Each query samples up to 500 results from the past 14 days, and the feed keeps retrieved papers for 60 days. Set the optional Actions secret `OPENALEX_API_KEY` if needed for OpenAlex access. Run `node scripts/refresh-feed.cjs` to refresh locally.
+- **Journal catalogue** — browse the full public DOAJ journal CSV by title, ISSN, publisher or research subject. The feed also includes subscription journals indexed by Crossref and OpenAlex. For a local catalogue, run `node scripts/refresh-catalog.cjs`.
 - **Paper subjects** — classify each paper into one or more of 51 topics across 7 research domains (including hydrology, hydraulics and groundwater modelling).
 - **All working sources on by default** — every source that's actually usable (no missing credentials) is pre-selected, including the 14 publisher collections and J-STAGE.
 - **Journal ranking filter** — filter by SCImago/JCR quartile and category.

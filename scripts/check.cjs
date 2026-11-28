@@ -12,7 +12,7 @@ class Element{
   setAttribute(k,v){this.attributes[k]=v;}removeAttribute(k){delete this.attributes[k];}
   addEventListener(k,fn){this.events[k]=fn;}
 }
-for(const m of file.matchAll(/<(button|div|span|section|input|label|h[1-3]|canvas|form|select|textarea|p)\b([^>]*)>/g)){
+for(const m of file.matchAll(/<(a|button|div|span|section|input|label|h[1-3]|canvas|form|select|textarea|p)\b([^>]*)>/g)){
   const el=new Element(m[1]),id=m[2].match(/\bid="([^"]+)"/),tab=m[2].match(/data-tab="([^"]+)"/);
   if(id)ids.set(id[1],el);if(tab){el.dataset.tab=tab[1];nav.push(el);}
 }

@@ -10,7 +10,7 @@ const selection = require('../src/feed-selection.json');
 const taxonomy = ['subjects.js', 'core.js'].map(name => fs.readFileSync(path.join(root, 'src', name), 'utf8')).join('\n');
 const { Atlas, PaperSubjects } = vm.runInNewContext(taxonomy + '\n;({ Atlas, PaperSubjects })', { URL });
 const pageSize = 100;
-const maxPages = 3;
+const maxPages = 5;
 
 function plain(value) {
   return String(value || '').replace(/<[^>]*>/g, '').replace(/&(?:amp|lt|gt|quot|apos|nbsp);/g,
@@ -60,11 +60,15 @@ function classify(paper, from, until) {
   if (!/^\d{4}(?:-\d{2}){0,2}$/.test(paper.date || '')) return null;
   if (paper.date < from.slice(0, paper.date.length) || paper.date > until.slice(0, paper.date.length)) return null;
   const { evidence, ...record } = paper;
-  const labels = PaperSubjects.expanded(PaperSubjects.infer({ title: paper.title, keywords: [...evidence, paper.journal] }));
+  const subjects = feedSubjects(paper.title, [...evidence, paper.journal]);
+  return subjects.length ? { ...record, subjects } : null;
+}
+
+function feedSubjects(title, keywords) {
+  const labels = PaperSubjects.expanded(PaperSubjects.infer({ title, keywords }));
   if (labels.has('flood-model') || labels.has('river-hydraulics')) labels.add('hydraulic-model');
   if (labels.has('geoai')) labels.add('gis');
-  const subjects = topics.map(t => t.id).filter(id => labels.has(id));
-  return subjects.length ? { ...record, subjects } : null;
+  return topics.map(t => t.id).filter(id => labels.has(id));
 }
 
 function mergePapers(papers) {
@@ -112,7 +116,8 @@ async function harvest(provider, from, until, records, load = request) {
         const url = new URL(crossref ? 'https://api.crossref.org/works' : 'https://api.openalex.org/works');
         const params = crossref ? {
           'query.bibliographic': term, filter: 'type:journal-article,from-pub-date:' + from + ',until-pub-date:' + until,
-          rows: pageSize, offset: (page - 1) * pageSize
+          rows: pageSize, offset: (page - 1) * pageSize,
+          select: 'DOI,title,type,container-title,publisher,ISSN,author,abstract,subject,published-online,published-print,published,issued'
         } : { search: term, filter: 'type:article|review,from_publication_date:' + from + ',to_publication_date:' + until,
           per_page: pageSize, page, select: 'id,doi,type,display_name,publication_date,primary_location,locations,authorships,topics,keywords,abstract_inverted_index' };
         for (const [key, value] of Object.entries(params)) url.searchParams.set(key, value);
@@ -163,4 +168,4 @@ async function refresh(file, today = new Date()) {
 if (require.main === module) refresh(path.resolve(process.argv[2] || 'journal-feed.json')).catch(error => {
   console.error(error.message); process.exitCode = 1;
 });
-module.exports = { crossrefPaper, openAlexPaper, classify, mergePapers, harvest };
+module.exports = { Atlas, feedSubjects, crossrefPaper, openAlexPaper, classify, mergePapers, harvest };

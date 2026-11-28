@@ -16,6 +16,10 @@ for(const [key,value] of Object.entries(pieces)){
 }
 if(page.includes('/*ATLAS_'))throw Error('Unfilled HTML slot.');
 fs.writeFileSync(path.join(root,'index.html'),page);
+const catalogue = read('catalog.html')
+  .replace('/*ATLAS_CATALOG_TOPICS*/', () => 'const catalogTopics='+feedData[0]+';')
+  .replace('/*ATLAS_CATALOG_UI*/', () => read('catalog.js'));
+fs.writeFileSync(path.join(root,'catalog.html'),catalogue);
 fs.copyFileSync(path.join(src,'server.cjs'),path.join(root,'field-atlas-server.cjs'));
 fs.mkdirSync(examples,{recursive:true});
 const scope=vm.createContext({document:{getElementById:()=>null},URL,URLSearchParams});
