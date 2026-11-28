@@ -1,0 +1,55 @@
+[
+  {
+    "id": "gis",
+    "label": "GIS & spatial analysis",
+    "queries": [
+      "geographic information systems",
+      "geospatial analysis",
+      "GeoAI"
+    ]
+  },
+  {
+    "id": "sensing",
+    "label": "Remote sensing",
+    "queries": [
+      "remote sensing",
+      "earth observation",
+      "satellite imagery"
+    ]
+  },
+  {
+    "id": "hydrology",
+    "label": "Hydrology",
+    "queries": [
+      "catchment hydrology",
+      "groundwater",
+      "streamflow"
+    ]
+  },
+  {
+    "id": "ecohydrology",
+    "label": "Ecohydrology",
+    "queries": [
+      "ecohydrology",
+      "ecohydrological",
+      "vegetation water interactions"
+    ]
+  },
+  {
+    "id": "hydro-model",
+    "label": "Hydrological modelling",
+    "queries": [
+      "hydrological modeling",
+      "rainfall runoff model"
+    ]
+  },
+  {
+    "id": "hydraulic-model",
+    "label": "Hydraulic modelling",
+    "queries": [
+      "hydraulic modelling flood",
+      "hydrodynamic modeling river",
+      "flood inundation model"
+    ]
+  }
+]

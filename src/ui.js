@@ -152,11 +152,23 @@
     d.append(node('p',r.assignedSubjects===null?'Subject labels are suggested from the title and available topic metadata.':'Subject labels were selected manually.','provenance'));
     bottom.append(links,d);area.append(bottom);return area;
   }
+  const journalFeed = createJournalFeed({ node, button, link, load, store,
+    isSaved: paper => saved.some(item => Atlas.key(item) === Atlas.key(paper)),
+    toggleSave: paper => {
+      const key = Atlas.key(paper);
+      saved = saved.some(item => Atlas.key(item) === key) ? saved.filter(item => Atlas.key(item) !== key) : Atlas.mergeList([...saved, paper]);
+      const persisted = store('saved', saved);
+      recalc(); render();
+      return persisted;
+    }
+  });
   function render(){
     $('savedCount').textContent=saved.length;$('discovery').hidden=view!=='explore';$('sourceView').hidden=view!=='sources';
-    $('dashboardView').hidden=view!=='dashboards';$('resultView').hidden=view==='sources'||view==='dashboards';
+    $('feedView').hidden = view !== 'feed';
+    $('dashboardView').hidden=view!=='dashboards';$('resultView').hidden=view!=='explore'&&view!=='saved';
     $('resultView').classList.toggle('savedHead',view==='saved');
     for(const el of document.querySelectorAll('nav [data-tab]')){if(el.dataset.tab===view)el.setAttribute('aria-current','page');else el.removeAttribute('aria-current');}
+    if(view==='feed'){journalFeed.show();return;}
     if(view==='sources'||view==='dashboards')return;
     $('resultKicker').textContent=view==='saved'?'YOUR READING LIST':displayedQuery?'INDEX SEARCH':'CURATED REFERENCES';
     $('resultsTitle').textContent=view==='saved'?'Saved papers':displayedQuery?'Results for “'+displayedQuery+'”':'Starter collection';
@@ -188,7 +200,9 @@
     $('more').disabled=batchBusy;$('more').textContent=sourceRuns.some(s=>states[s]?.error)?'Load more / retry sources':'Load more from indexes';
     $('starter').hidden=view!=='explore'||!displayedQuery;$('extendSearch').hidden=$('starter').hidden;$('export').disabled=!visible.length;
   }
-  function switchTab(t){view=['explore','sources','dashboards','saved'].includes(t)?t:'explore';history.replaceState(null,'','#'+view);shown=25;render();window.scrollTo(0,0);}
+  const tabs = ['feed','explore','sources','dashboards','saved'];
+  function switchTab(t){view=tabs.includes(t)?t:'feed';history.replaceState(null,'','#'+view);shown=25;render();window.scrollTo(0,0);}
+  window.addEventListener('hashchange',()=>switchTab(location.hash.slice(1)));
   function updateSourceControls(){const root=$('providerToggles');root.replaceChildren();
     $('runtimeNote').textContent=(atlasRuntime.server?'Server mode. ':'Browser mode. ')+sources.filter(enabledSource).length+' of '+sources.length+' search integrations are available with this configuration. Enable the sources to include in your next search. Provider quotas and coverage apply.';
     const saveSelection=names=>{selected=[...new Set(names)].filter(enabledSource);store('selectedSourcesV2',selected);updateSourceControls();note('Index selection applies to your next search.');};
@@ -285,7 +299,7 @@
     $('subjectDialog').close();editingPaper=null;recalc();render();
   };
   for(const el of document.querySelectorAll('[data-tab]'))el.addEventListener('click',()=>switchTab(el.dataset.tab));
-  document.querySelector('.brand').addEventListener('click',e=>{e.preventDefault();switchTab('explore');});
+  document.querySelector('.brand').addEventListener('click',e=>{e.preventDefault();switchTab('feed');});
   $('searchForm').addEventListener('submit',e=>{e.preventDefault();getBatch(true);});$('starter').onclick=clearSearch;$('more').onclick=()=>getBatch(false);
   for(const id of [...Object.keys(selections),'category','rankYear','rankSystem'])$(id).addEventListener(['journal','fromYear','toYear'].includes(id)?'input':'change',()=>{if(['rankYear','rankSystem'].includes(id))rankMenus();shown=25;render();});
   $('reset').onclick=()=>{for(const [k,v] of Object.entries(selections))$(k).value=v;filterSubjects=[];$('subjectMode').value='any';drawSubjectFilters();$('category').value='';$('rankSystem').value='';rankMenus(ranks.reduce((highest,r)=>Math.max(highest,r.year),0));shown=25;render();};
@@ -399,6 +413,6 @@
   subjectMenu('dashSubject','Choose a research domain or topic',false);dashYearDefaults();populateCountryPicker();
   $('dashRun').onclick=runDashboards;$('dashCompareRun').onclick=runCompare;
   $('dashTrendTab').onclick=()=>showDashPanel('trend');$('dashGeoTab').onclick=()=>showDashPanel('geo');
-  updateSourceControls();drawDirectory();rankMenus();view=['sources','dashboards','saved'].includes(location.hash.slice(1))?location.hash.slice(1):'explore';render();terrain();
+  updateSourceControls();drawDirectory();rankMenus();view=tabs.includes(location.hash.slice(1))?location.hash.slice(1):'feed';render();terrain();
   if(window.ResizeObserver)new ResizeObserver(terrain).observe($('terrain').parentElement);else window.addEventListener('resize',terrain);
 })();

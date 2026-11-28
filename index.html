@@ -9,16 +9,54 @@
 .dashFilters{display:flex;flex-wrap:wrap;gap:14px;align-items:end;margin-top:18px}.dashFilters>div{display:flex;flex-direction:column;gap:5px}.dashFilters label{font-weight:600;font-size:.89rem}.dashFilters select,.dashFilters input{border:1px solid #bfcec7;border-radius:5px;padding:8px;font:inherit;background:white}.dashNote{color:var(--muted);font-size:.89rem;margin:10px 0 0}.dashPillRow{display:flex;gap:8px;margin:18px 0}.dashPillRow button{font-weight:600;border-radius:999px;padding:7px 16px;border:1px solid var(--line);background:white;font-size:.9rem}.dashPillRow button[aria-current=page]{background:var(--mist);color:var(--teal);border-color:#bcdccf}.dashPanels{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}.dashPanels .panel{min-width:0}.dashPanels .panel h2{margin-bottom:4px}.dashStat{display:flex;flex-direction:column;gap:3px;padding:14px 0 4px}.dashStatLabel{font-size:.86rem;color:var(--muted)}.dashStatValue{font-size:2.1rem;font-weight:600}.dashStatSub{font-size:.84rem;color:var(--muted)}.dashBars{display:flex;flex-direction:column;gap:9px}.dashBarRow{display:grid;grid-template-columns:minmax(0,1fr) 2fr auto;gap:10px;align-items:center;font-size:.89rem}.dashBarLabel{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.dashBarTrack{background:var(--mist);border-radius:4px;height:14px;overflow:hidden}.dashBarFill{height:100%;border-radius:4px}.dashBarValue{font-weight:600;text-align:right;font-variant-numeric:tabular-nums}.dashEmpty{color:var(--muted);font-size:.91rem}.dashCited{list-style:decimal;padding-left:20px;margin:0;display:flex;flex-direction:column;gap:12px}.dashCited a{color:var(--teal);font-weight:600}.dashCitedMeta{color:var(--muted);font-size:.85rem;margin-top:2px}.dashChartWrap{position:relative}.dashLegend{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:6px;font-size:.86rem}.dashLegendItem{display:inline-flex;align-items:center;gap:6px}.dashLegendSwatch{width:14px;height:3px;border-radius:2px;display:inline-block}.dashSvg{width:100%;height:auto;overflow:visible}.dashGrid{stroke:var(--line);stroke-width:1}.dashAxisLabel{fill:var(--muted);font-size:9px}.dashLine{fill:none;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}.dashDot{stroke:#fff;stroke-width:2}.dashEndLabel{fill:var(--ink);font-size:10px;font-weight:600}.dashHit{fill:transparent}.dashHit:hover,.dashHit:focus{fill:rgba(21,95,85,.06);outline:none}.dashTooltip{position:absolute;background:var(--ink);color:#fff;padding:7px 10px;border-radius:6px;font-size:.82rem;pointer-events:none;max-width:220px;box-shadow:0 4px 14px rgba(0,0,0,.18)}.dashTooltipYear{font-weight:700;margin-bottom:3px}.dashTooltipRow{display:flex;align-items:center;gap:6px}.dashTooltipKey{width:9px;height:9px;border-radius:2px;display:inline-block}.dashTooltipName{opacity:.85}.dashTableView{margin-top:10px;font-size:.85rem}.dashTableView table{width:100%;border-collapse:collapse;margin-top:6px}.dashTableView th,.dashTableView td{border:1px solid var(--line);padding:4px 7px;text-align:right;font-variant-numeric:tabular-nums}.dashTableView th:first-child,.dashTableView td:first-child{text-align:left}.dashCountryPicker{display:flex;flex-wrap:wrap;gap:4px 14px;margin:8px 0;font-size:.89rem}.dashCountryPicker label{display:inline-flex;align-items:center;gap:5px;font-weight:400}
 @media(max-width:820px){.dashPanels{grid-template-columns:1fr}}
 @media(max-width:620px){.dashFilters{flex-direction:column;align-items:stretch}}
+
+#feedView { max-width: 960px; margin: 0 auto 4rem; }
+.feedHeading { padding: clamp(32px, 6vw, 76px) 0 22px; border-bottom: 2px solid var(--teal); }
+.feedHeading h1 { color: var(--ink); font: normal clamp(2.8rem, 6vw, 5rem)/1.05 var(--serif); letter-spacing: -.045em; margin: 0 0 .6rem; }
+.feedHeading p, #feedCount, .feedAuthors { color: var(--muted); font-size: .92rem; margin: 0; }
+.feedControls { display: flex; align-items: end; gap: 16px; flex-wrap: wrap; padding: 21px 0 16px; }
+.feedControls label { display: grid; gap: 4px; font-weight: 600; font-size: .85rem; min-width: 0; }
+.feedControls select { max-width: min(420px, 90vw); border: 1px solid #aabdb5; border-radius: 5px; padding: 7px 30px 7px 10px; color: var(--ink); background: #fff; }
+#feedCount { margin: 2px 0 14px; }
+.feedPaper { border-top: 1px solid var(--line); display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 18px; padding: 22px 0; }
+.feedMeta { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 14px; row-gap: 1px; font-size: .88rem; }
+.feedMeta span { color: var(--teal); font-weight: 650; }
+.feedMeta time { color: var(--muted); white-space: nowrap; }
+.feedPaper h2 { font: normal clamp(1.32rem, 2.5vw, 1.85rem)/1.18 var(--serif); margin: .35rem 0; overflow-wrap: anywhere; }
+.feedPaper h2 a { color: var(--ink); text-decoration: none; }
+.feedPaper h2 a:hover, .feedPaper h2 a:focus-visible { color: var(--teal); text-decoration: underline; }
+.feedSave { align-self: start; padding: 5px 10px; }
+.feedSave[aria-pressed=true] { background: var(--mist); color: var(--teal); }
+#feedMore { margin-top: 1rem; }
+@media(max-width:680px) {
+  .mast .bar, .mast nav { flex-wrap: wrap; }
+  .mast nav { max-width: 100%; gap: 2px; }
+  .mast nav button { padding: 6px 8px; }
+  .feedControls { gap: 10px; }
+  .feedControls label, .feedControls select { width: 100%; max-width: 100%; }
+  .feedPaper { gap: 8px; }
+}
 </style></head>
 <body>
-<header class="mast"><div class="frame bar"><a class="brand" href="#explore" aria-label="Field Atlas home"><span class="mark" aria-hidden="true">◉</span> Field Atlas</a><nav aria-label="Main navigation"><button data-tab="explore" aria-current="page">Explore</button><button data-tab="sources">Sources</button><button data-tab="dashboards">Dashboards</button><button data-tab="saved">Saved <span id="savedCount">0</span></button></nav></div></header>
+<header class="mast"><div class="frame bar"><a class="brand" href="#feed" aria-label="Field Atlas home"><span class="mark" aria-hidden="true">◉</span> Field Atlas</a><nav aria-label="Main navigation"><button data-tab="feed" aria-current="page">Feed</button><button data-tab="explore">Explore</button><button data-tab="sources">Sources</button><button data-tab="dashboards">Dashboards</button><button data-tab="saved">Saved <span id="savedCount">0</span></button></nav></div></header>
 <main class="frame">
-<section id="discovery" aria-labelledby="mainTitle">
+<section id="feedView" aria-labelledby="feedTitle">
+  <div class="feedHeading"><h1 id="feedTitle">Recent papers</h1><p id="feedUpdated" role="status"></p></div>
+  <div class="feedControls">
+    <label>Subject<select id="feedSubject"></select></label>
+    <label>Journal<select id="feedJournal"></select></label>
+    <button id="followJournal" class="outline" hidden></button>
+  </div>
+  <p id="feedCount" aria-live="polite"></p>
+  <div id="feedPapers"></div>
+  <button id="feedMore" class="outline" hidden>Show more papers</button>
+</section>
+<section id="discovery" aria-labelledby="mainTitle" hidden>
 <div class="banner"><canvas id="terrain" aria-hidden="true"></canvas><div class="heroText"><div class="kicker"><span></span> RESEARCH EXPLORER</div><h1 id="mainTitle">Geospatial literature</h1><p>Search journal articles across Earth science, geography, public health and GeoAI.</p></div>
 <form id="searchForm" role="search"><span class="glass" aria-hidden="true"></span><input id="query" type="search" required maxlength="320" aria-label="Search papers by topic, journal ISSN or DOI" placeholder="Search a topic, journal ISSN or DOI" autocomplete="off"><button class="primary" type="submit">Search indexes</button></form></div>
 <div class="topicrow topicBrowse"><label for="browseSubject">Explore a subject</label><select id="browseSubject"></select><button class="pill" id="findSubject" type="button">Search this subject</button></div>
 </section>
-<section id="resultView"><div class="workspace">
+<section id="resultView" hidden><div class="workspace">
 <aside aria-label="Search filters"><div class="between"><h2>Filters</h2><button class="textBtn" id="reset">Reset</button></div>
 <div class="subjectFilter"><label for="subjectFilter">Paper subjects</label><select id="subjectFilter"></select><div id="subjectChips" aria-label="Selected subject filters"></div>
 <div id="subjectModeBox" hidden><label for="subjectMode">Match selected subjects</label><select id="subjectMode"><option value="any">Any selected subject</option><option value="all">All selected subjects</option></select></div></div>
@@ -90,7 +128,9 @@ const builtinRanks = (() => {
   add('2366-3286,2366-3294','21101022415','Computers in Earth Sciences',{2024:'Q2',2025:'Q2'});
   return ranks;
 })();
-</script><script>// Reuse one identifier when a topic belongs to more than one subject group.
+
+const feedTopics=[{"id":"gis","label":"GIS & spatial analysis","queries":["geographic information systems","geospatial analysis","GeoAI"]},{"id":"sensing","label":"Remote sensing","queries":["remote sensing","earth observation","satellite imagery"]},{"id":"hydrology","label":"Hydrology","queries":["catchment hydrology","groundwater","streamflow"]},{"id":"ecohydrology","label":"Ecohydrology","queries":["ecohydrology","ecohydrological","vegetation water interactions"]},{"id":"hydro-model","label":"Hydrological modelling","queries":["hydrological modeling","rainfall runoff model"]},{"id":"hydraulic-model","label":"Hydraulic modelling","queries":["hydraulic modelling flood","hydrodynamic modeling river","flood inundation model"]}];
+const initialFeed={"updated":null,"papers":[{"date":"2026-11-27","doi":"10.5194/hess-30-7319-2026","title":"Causal drivers of Alpine flood variability from 1300 to 2005 revealed by climate time series analysis","authors":"Juan Carlos Pe�a-Rabad�n; Lothar Schulte; Josep Ramon Mir�-Cubells; Enric Casellas-Masana; Filipe Carvalho; Laura Barberia-Oivanen","journal":"Hydrology and Earth System Sciences","issns":["1607-7938"],"source":"Publisher","subjects":["hydrology"],"publisher":"Copernicus Publications"},{"date":"2026-11-27","doi":"10.3390/ijgi15120541","title":"Opportunities and Limits of Open Data for Measuring and Profiling Destination Rail Connectivity: A Multi-Feed Pipeline Applied to Kosice (Slovakia)","authors":"Csaba Sidor; Branislav Krs�k; Lubom�r Strba","journal":"ISPRS International Journal of Geo-Information","issns":["2220-9964"],"source":"Publisher","subjects":["gis"],"publisher":"MDPI"},{"date":"2026-11-26","doi":"10.3390/rs18234083","title":"Type-Resolved Landslide Modeling with PS-InSAR Deformation and Multi-Decadal Optical Surface Change","authors":"Muhammad Tayyib Riaz; Ming Peng; Adnanul Rehman; Muhammad Basharat; Hafeezur Rehman; Zain Ijaz; Quoc Bao Pham","journal":"Remote Sensing","issns":["2072-4292"],"source":"Publisher","subjects":["sensing"],"publisher":"MDPI"},{"date":"2026-11-20","doi":"10.5194/nhess-26-5957-2026","title":"Numerical analysis of dynamics between debris flows and wave propagation using multi-layer shallow water equations","authors":"Seungjun Lee; Hyunuk An; Minseok Kim; Taeun Kang","journal":"Natural Hazards and Earth System Sciences","issns":["1684-9981"],"source":"Publisher","subjects":["hydraulic-model"],"publisher":"Copernicus Publications"},{"date":"2026-11-16","doi":"10.5194/hess-30-7061-2026","title":"Testing the temporal and spatial transferability of a water balance model using a parameter learning approach","authors":"A. Degenne; F. Bourgin; C. Perrin; V. Andréassian","journal":"Hydrology and Earth System Sciences","issns":["1607-7938"],"source":"Publisher","subjects":["hydro-model","hydrology"],"publisher":"Copernicus Publications"},{"date":"2026-11-03","doi":"10.1029/2026wr044494","title":"Assessing the Effects of Climate Change Projections on Water Fluxes and Streamwater NO₃–N in Lowland Catchments Using Isotope-Aided Water Quality Modeling","authors":"Jieyuan Hao; Doerthe Tetzlaff; Songjun Wu; Chris Soulsby","journal":"Water Resources Research","source":"Publisher","subjects":["ecohydrology","hydrology","hydro-model"],"publisher":"American Geophysical Union / Wiley"}]};</script><script>// Reuse one identifier when a topic belongs to more than one subject group.
 const PaperSubjects = (() => {
   const topics = new Map();
   const groups = [];
@@ -161,6 +201,7 @@ const PaperSubjects = (() => {
     ['climate-impact','Climate change impacts','climate change impacts?|(?:impacts?|effects?|consequences?) of (?:future )?climate change','climate change impacts']
   ]);
   group('hydrology','Hydrology, Hydraulics and Groundwater','hydrolog(?:y|ic|ical)|hydraulic(?:s|ally)?|groundwater|water resources','hydrology hydraulics groundwater modelling',[
+    ['ecohydrology','Ecohydrology','eco ?hydrolog(?:y|ic|ical|ically)|ecological hydrology|plant water relations|vegetation water interactions','ecohydrology'],
     ['hydro-model','Hydrological and watershed modelling','hydrolog(?:ical|ic)? model(?:s|l?ing|l?ed)?|rainfall ?runoff model(?:s|l?ing)?|swat model|hec ?hms|watershed model(?:s|l?ing)?','hydrological watershed modelling'],
     ['hydraulic-model','Hydraulic and hydrodynamic modelling','hydraulic model(?:s|l?ing|l?ed)?|hydrodynamic model(?:s|l?ing|l?ed)?|1d ?2d (?:coupled )?model(?:s|l?ing)?|hec ?ras|mike ?(?:11|21|flood|fm)','hydraulic hydrodynamic modelling'],
     ['groundwater','Groundwater hydrology and modelling','groundwater (?:flow|hydrology|modell?ing|recharge|level|depletion)|aquifers?|modflow','groundwater hydrology modelling'],
@@ -1948,7 +1989,113 @@ const Dashboards = (() => {
   return { countries, filterString, yearFilter, yearSeries, namedGroups, countryGroups, growthTable, citedList,
     fetchYearCounts, fetchCountryCounts, fetchTopTopics, fetchTopJournals, fetchMostCited, fetchGrowth, fetchCountrySeries };
 })();
-</script><script>(() => {
+</script><script>function createJournalFeed({ node, button, link, load, store, isSaved, toggleSave }) {
+  const get = id => document.getElementById(id);
+  const subjectMenu = get('feedSubject'), journalMenu = get('feedJournal');
+  const follows = new Set(load('followedJournals', []));
+  const allTopics = new Set(feedTopics.map(t => t.id));
+  const formatDate = value => {
+    const [year, month, day] = value.split('-').map(Number);
+    return new Intl.DateTimeFormat('en-GB', {
+      year: 'numeric', month: month ? 'short' : undefined, day: day ? 'numeric' : undefined, timeZone: 'UTC'
+    }).format(new Date(Date.UTC(year, (month || 1) - 1, day || 1)));
+  };
+  subjectMenu.add(new Option('All subjects', ''));
+  for (const topic of feedTopics) subjectMenu.add(new Option(topic.label, topic.id));
+  let papers = [], status = '', shown = 25, requested = false;
+
+  function setFeed(data) {
+    if (!Array.isArray(data?.papers) || !data.papers.length) throw Error('Empty feed');
+    const next = data.papers.filter(p => p.title && p.journal && Array.isArray(p.subjects)
+      && p.subjects.some(id => allTopics.has(id)) && /^\d{4}(?:-\d{2}){0,2}$/.test(p.date)
+      && (Atlas.doi(p.doi) || Atlas.url(p.publisherUrl)));
+    if (!next.length) throw Error('No journal records');
+    papers = next.map(p => ({
+      ...p, year: Number(p.date.slice(0,4)), journalKey: Atlas.norm(p.journal), inferredSubjects: p.subjects,
+      sources: [p.source], publisherUrl: Atlas.doiLink(p.doi) || Atlas.url(p.publisherUrl)
+    })).sort((a,b) => b.date.localeCompare(a.date) || a.title.localeCompare(b.title));
+    status = data.updated ? 'Updated ' + formatDate(data.updated) : 'Selected papers from publishers';
+    if (data.partial?.length) status += ' · Incomplete refresh from ' + data.partial.join(' and ');
+    updateJournals();
+  }
+  function bySubject() {
+    return subjectMenu.value ? papers.filter(p => p.subjects.includes(subjectMenu.value)) : papers;
+  }
+  function updateJournals() {
+    const current = journalMenu.value, names = new Map();
+    for (const p of bySubject()) if (!names.has(p.journalKey)) names.set(p.journalKey, p.journal);
+    journalMenu.replaceChildren();
+    journalMenu.add(new Option('All journals', ''));
+    if (follows.size || current === '@following') journalMenu.add(new Option('Followed journals', '@following'));
+    for (const [key, name] of [...names].sort((a,b) => a[1].localeCompare(b[1]))) journalMenu.add(new Option(name, key));
+    journalMenu.value = current === '@following' || names.has(current) ? current : '';
+  }
+  function row(paper) {
+    const article = node('article', undefined, 'feedPaper'), content = node('div');
+    const meta = node('div', undefined, 'feedMeta');
+    const date = node('time', formatDate(paper.date)); date.setAttribute('datetime', paper.date);
+    meta.append(node('span', paper.journal), date);
+    const title = node('h2'); title.append(link(paper.title, paper.publisherUrl));
+    content.append(meta, title);
+    if (paper.authors) {
+      const names = paper.authors.split(';').map(n => n.trim()).filter(Boolean);
+      content.append(node('p', names.slice(0,3).join(', ') + (names.length > 3 ? ' et al.' : ''), 'feedAuthors'));
+    }
+    const saved = isSaved(paper);
+    const save = button(saved ? 'Saved' : 'Save', () => {
+      if (!toggleSave(paper)) get('feedUpdated').textContent = 'Saved for this tab. Browser storage is unavailable.';
+    }, 'outline feedSave');
+    save.setAttribute('aria-pressed', String(saved));
+    save.setAttribute('aria-label', (saved ? 'Remove from saved: ' : 'Save paper: ') + paper.title);
+    article.append(content, save);
+    return article;
+  }
+  function draw() {
+    const journal = journalMenu.value, follow = get('followJournal');
+    follow.hidden = !journal || journal === '@following';
+    follow.textContent = follows.has(journal) ? 'Unfollow journal' : 'Follow journal';
+    follow.setAttribute('aria-pressed', String(follows.has(journal)));
+    const filtered = bySubject().filter(p => !journal || (journal === '@following' ? follows.has(p.journalKey) : p.journalKey === journal));
+    const journalCount = new Set(filtered.map(p => p.journalKey)).size;
+    get('feedUpdated').textContent = status;
+    get('feedCount').textContent = filtered.length + (filtered.length === 1 ? ' paper' : ' papers') + ' · ' + journalCount + (journalCount === 1 ? ' journal' : ' journals');
+    const list = get('feedPapers');
+    list.replaceChildren(...filtered.slice(0, shown).map(row));
+    if (!filtered.length) list.append(node('p', journal === '@following' ? 'Choose a journal and select Follow journal to add its papers here.' : 'No papers in this selection. Choose another subject or journal.'));
+    get('feedMore').hidden = filtered.length <= shown;
+  }
+  subjectMenu.onchange = () => { shown = 25; updateJournals(); draw(); };
+  journalMenu.onchange = () => { shown = 25; draw(); };
+  get('followJournal').onclick = () => {
+    const journal = journalMenu.value;
+    if (!journal || journal === '@following') return;
+    if (follows.has(journal)) follows.delete(journal); else follows.add(journal);
+    const persisted = store('followedJournals', [...follows]);
+    updateJournals(); draw();
+    if (!persisted) get('feedUpdated').textContent = 'Journal preferences apply to this tab. Browser storage is unavailable.';
+  };
+  get('feedMore').onclick = () => { shown += 25; draw(); };
+  setFeed(initialFeed);
+  async function refresh() {
+    try {
+      const response = await fetch('./journal-feed.json', { cache: 'no-cache', signal: AbortSignal.timeout(20000) });
+      if (!response.ok) throw Error('Feed unavailable');
+      setFeed(await response.json());
+    } catch {
+      status = initialFeed.updated ? 'Offline copy · Updated ' + formatDate(initialFeed.updated) : 'Daily feed unavailable · Showing the publisher selection';
+      requested = false;
+    }
+    draw();
+  }
+  return { show() {
+    draw();
+    if (!requested && /^https?:$/.test(location.protocol)) {
+      requested = true; get('feedUpdated').textContent = 'Loading the latest papers…'; refresh();
+    }
+  }};
+}
+
+(() => {
   'use strict';
   const $=id=>document.getElementById(id);
   const node=(tag,content,cls)=>{const el=document.createElement(tag);if(content!==undefined)el.textContent=content;if(cls)el.className=cls;return el;};
@@ -2102,11 +2249,23 @@ const Dashboards = (() => {
     d.append(node('p',r.assignedSubjects===null?'Subject labels are suggested from the title and available topic metadata.':'Subject labels were selected manually.','provenance'));
     bottom.append(links,d);area.append(bottom);return area;
   }
+  const journalFeed = createJournalFeed({ node, button, link, load, store,
+    isSaved: paper => saved.some(item => Atlas.key(item) === Atlas.key(paper)),
+    toggleSave: paper => {
+      const key = Atlas.key(paper);
+      saved = saved.some(item => Atlas.key(item) === key) ? saved.filter(item => Atlas.key(item) !== key) : Atlas.mergeList([...saved, paper]);
+      const persisted = store('saved', saved);
+      recalc(); render();
+      return persisted;
+    }
+  });
   function render(){
     $('savedCount').textContent=saved.length;$('discovery').hidden=view!=='explore';$('sourceView').hidden=view!=='sources';
-    $('dashboardView').hidden=view!=='dashboards';$('resultView').hidden=view==='sources'||view==='dashboards';
+    $('feedView').hidden = view !== 'feed';
+    $('dashboardView').hidden=view!=='dashboards';$('resultView').hidden=view!=='explore'&&view!=='saved';
     $('resultView').classList.toggle('savedHead',view==='saved');
     for(const el of document.querySelectorAll('nav [data-tab]')){if(el.dataset.tab===view)el.setAttribute('aria-current','page');else el.removeAttribute('aria-current');}
+    if(view==='feed'){journalFeed.show();return;}
     if(view==='sources'||view==='dashboards')return;
     $('resultKicker').textContent=view==='saved'?'YOUR READING LIST':displayedQuery?'INDEX SEARCH':'CURATED REFERENCES';
     $('resultsTitle').textContent=view==='saved'?'Saved papers':displayedQuery?'Results for “'+displayedQuery+'”':'Starter collection';
@@ -2138,7 +2297,9 @@ const Dashboards = (() => {
     $('more').disabled=batchBusy;$('more').textContent=sourceRuns.some(s=>states[s]?.error)?'Load more / retry sources':'Load more from indexes';
     $('starter').hidden=view!=='explore'||!displayedQuery;$('extendSearch').hidden=$('starter').hidden;$('export').disabled=!visible.length;
   }
-  function switchTab(t){view=['explore','sources','dashboards','saved'].includes(t)?t:'explore';history.replaceState(null,'','#'+view);shown=25;render();window.scrollTo(0,0);}
+  const tabs = ['feed','explore','sources','dashboards','saved'];
+  function switchTab(t){view=tabs.includes(t)?t:'feed';history.replaceState(null,'','#'+view);shown=25;render();window.scrollTo(0,0);}
+  window.addEventListener('hashchange',()=>switchTab(location.hash.slice(1)));
   function updateSourceControls(){const root=$('providerToggles');root.replaceChildren();
     $('runtimeNote').textContent=(atlasRuntime.server?'Server mode. ':'Browser mode. ')+sources.filter(enabledSource).length+' of '+sources.length+' search integrations are available with this configuration. Enable the sources to include in your next search. Provider quotas and coverage apply.';
     const saveSelection=names=>{selected=[...new Set(names)].filter(enabledSource);store('selectedSourcesV2',selected);updateSourceControls();note('Index selection applies to your next search.');};
@@ -2235,7 +2396,7 @@ const Dashboards = (() => {
     $('subjectDialog').close();editingPaper=null;recalc();render();
   };
   for(const el of document.querySelectorAll('[data-tab]'))el.addEventListener('click',()=>switchTab(el.dataset.tab));
-  document.querySelector('.brand').addEventListener('click',e=>{e.preventDefault();switchTab('explore');});
+  document.querySelector('.brand').addEventListener('click',e=>{e.preventDefault();switchTab('feed');});
   $('searchForm').addEventListener('submit',e=>{e.preventDefault();getBatch(true);});$('starter').onclick=clearSearch;$('more').onclick=()=>getBatch(false);
   for(const id of [...Object.keys(selections),'category','rankYear','rankSystem'])$(id).addEventListener(['journal','fromYear','toYear'].includes(id)?'input':'change',()=>{if(['rankYear','rankSystem'].includes(id))rankMenus();shown=25;render();});
   $('reset').onclick=()=>{for(const [k,v] of Object.entries(selections))$(k).value=v;filterSubjects=[];$('subjectMode').value='any';drawSubjectFilters();$('category').value='';$('rankSystem').value='';rankMenus(ranks.reduce((highest,r)=>Math.max(highest,r.year),0));shown=25;render();};
@@ -2349,7 +2510,7 @@ const Dashboards = (() => {
   subjectMenu('dashSubject','Choose a research domain or topic',false);dashYearDefaults();populateCountryPicker();
   $('dashRun').onclick=runDashboards;$('dashCompareRun').onclick=runCompare;
   $('dashTrendTab').onclick=()=>showDashPanel('trend');$('dashGeoTab').onclick=()=>showDashPanel('geo');
-  updateSourceControls();drawDirectory();rankMenus();view=['sources','dashboards','saved'].includes(location.hash.slice(1))?location.hash.slice(1):'explore';render();terrain();
+  updateSourceControls();drawDirectory();rankMenus();view=tabs.includes(location.hash.slice(1))?location.hash.slice(1):'feed';render();terrain();
   if(window.ResizeObserver)new ResizeObserver(terrain).observe($('terrain').parentElement);else window.addEventListener('resize',terrain);
 })();
 </script>

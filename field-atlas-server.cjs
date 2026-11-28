@@ -93,6 +93,11 @@ function createHandler(html,env=process.env,fetcher=fetch,bridge=null){
       const document=html.replace(marker,()=>'<script id="atlas-runtime" type="application/json">'+publicInfo+'</script>');
       return send(200,'text/html; charset=utf-8',document);
     }
+    if(request.pathname==='/journal-feed.json'){
+      const feedFile=path.join(directory,'journal-feed.json');
+      if(!fs.existsSync(feedFile))return send(404,'text/plain','No local feed snapshot.');
+      return send(200,'application/json; charset=utf-8',fs.readFileSync(feedFile));
+    }
     if(!['/public-api','/mcp-search'].includes(request.pathname))return send(404,'text/plain','Unknown route.');
     if(request.search.length>12000||req.headers['x-field-atlas']!=='1'||(req.headers['sec-fetch-site']&&req.headers['sec-fetch-site']!=='same-origin'))return send(403,'text/plain','Open the dashboard to search.');
     if(request.pathname==='/mcp-search'){
