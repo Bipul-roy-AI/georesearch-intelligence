@@ -41,8 +41,8 @@ const Atlas = (() => {
     }
     return merged;
   }
-  function csvRows(text) {
-    const data=text.replace(/^\uFEFF/,'');const head=data.split(/\r?\n/,1)[0], delimiter=head.includes(';')?';':',';
+  function csvRows(text, separator) {
+    const data=text.replace(/^\uFEFF/,'');const head=data.split(/\r?\n/,1)[0], delimiter=separator || (head.includes(';')?';':',');
     let row=[],val='',quote=false; const rows=[];
     for(let i=0;i<data.length;i++){const c=data[i];
       if(c==='"'){ if(quote && data[i+1]==='"'){val+='"';i++;}else quote=!quote; }
@@ -120,5 +120,5 @@ const Atlas = (() => {
       return fields.filter(f=>f[1]).map(([k,v])=>k+'  - '+String(v).replace(/[\r\n]+/g,' ')).join('\r\n')+'\r\nER  - \r\n';
     }).join('\r\n');
   }
-  return {url,doi,doiLink,issns,norm,clean,key,mergeList,rankIndex,rankMatches,readRankCsv,readRIS,ris};
+  return {url,doi,doiLink,issns,norm,clean,key,mergeList,rankIndex,rankMatches,csvRows,readRankCsv,readRIS,ris};
 })();

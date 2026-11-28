@@ -34,7 +34,7 @@ The provider still decides whether your key, subscription or network is authoriz
 
 The shared dashboard runs on the `gh-pages` branch of [Bipul-roy-AI/georesearch-intelligence](https://github.com/Bipul-roy-AI/georesearch-intelligence). Open [Field Atlas](https://bipul-roy-ai.github.io/georesearch-intelligence/) to use it.
 
-The `Publish Field Atlas` workflow rebuilds and tests changes to the dashboard on the default branch. It copies the generated `index.html` to `gh-pages`, keeps the `.nojekyll` file, and requests a Pages build. To rerun it, open **Actions**, select **Publish Field Atlas**, and click **Run workflow**. GitHub also lists the resulting **pages build and deployment** run.
+The `Publish Field Atlas` workflow builds the dashboard and refreshes the paper feed and journal catalogue daily at 05:23 UTC, and after source changes reach the default branch. It publishes the website and data to `gh-pages` and checks the public Pages URL against the built files. To refresh manually, use **Actions → Publish Field Atlas → Run workflow**.
 
 For a new repository, push the source files to its default branch. Create a separate branch named `gh-pages` with the packaged `index.html` and an empty `.nojekyll` file at its root. In **Settings → Pages**, choose **Deploy from a branch**, select **gh-pages** and **/(root)**, then save. Enable Actions in that repository and run **Publish Field Atlas**. Open the published URL under **Settings → Pages**. [GitHub Pages configuration](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site)
 

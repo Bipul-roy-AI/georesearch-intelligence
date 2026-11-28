@@ -69,6 +69,7 @@ const PaperSubjects = (() => {
     ['climate-impact','Climate change impacts','climate change impacts?|(?:impacts?|effects?|consequences?) of (?:future )?climate change','climate change impacts']
   ]);
   group('hydrology','Hydrology, Hydraulics and Groundwater','hydrolog(?:y|ic|ical)|hydraulic(?:s|ally)?|groundwater|water resources','hydrology hydraulics groundwater modelling',[
+    ['ecohydrology','Ecohydrology','eco ?hydrolog(?:y|ic|ical|ically)|ecological hydrology|plant water relations|vegetation water interactions','ecohydrology'],
     ['hydro-model','Hydrological and watershed modelling','hydrolog(?:ical|ic)? model(?:s|l?ing|l?ed)?|rainfall ?runoff model(?:s|l?ing)?|swat model|hec ?hms|watershed model(?:s|l?ing)?','hydrological watershed modelling'],
     ['hydraulic-model','Hydraulic and hydrodynamic modelling','hydraulic model(?:s|l?ing|l?ed)?|hydrodynamic model(?:s|l?ing|l?ed)?|1d ?2d (?:coupled )?model(?:s|l?ing)?|hec ?ras|mike ?(?:11|21|flood|fm)','hydraulic hydrodynamic modelling'],
     ['groundwater','Groundwater hydrology and modelling','groundwater (?:flow|hydrology|modell?ing|recharge|level|depletion)|aquifers?|modflow','groundwater hydrology modelling'],

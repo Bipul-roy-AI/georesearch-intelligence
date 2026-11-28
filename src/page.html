@@ -1,14 +1,33 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><title>Field Atlas · Geospatial literature</title><style>/*ATLAS_STYLE*/</style></head>
 <body>
-<header class="mast"><div class="frame bar"><a class="brand" href="#explore" aria-label="Field Atlas home"><span class="mark" aria-hidden="true">◉</span> Field Atlas</a><nav aria-label="Main navigation"><button data-tab="explore" aria-current="page">Explore</button><button data-tab="sources">Sources</button><button data-tab="dashboards">Dashboards</button><button data-tab="saved">Saved <span id="savedCount">0</span></button></nav></div></header>
+<header class="mast"><div class="frame bar"><a class="brand" href="#feed" aria-label="Field Atlas home"><span class="mark" aria-hidden="true">◉</span> Field Atlas</a><nav aria-label="Main navigation"><button data-tab="feed" aria-current="page">Feed</button><button data-tab="explore">Explore</button><button data-tab="sources">Sources</button><button data-tab="dashboards">Dashboards</button><button data-tab="saved">Saved <span id="savedCount">0</span></button></nav></div></header>
 <main class="frame">
-<section id="discovery" aria-labelledby="mainTitle">
+<section id="feedView" aria-labelledby="feedTitle">
+  <div class="feedHeading"><h1 id="feedTitle">Recent papers</h1><p id="feedUpdated" role="status"></p></div>
+  <div class="feedViews" role="group" aria-label="Browse the feed">
+    <button type="button" id="browsePapers" aria-pressed="true">Papers</button>
+    <button type="button" id="browseJournals" aria-pressed="false">Journals</button>
+    <button type="button" id="browsePublishers" aria-pressed="false">Publishers</button>
+  </div>
+  <div class="feedControls">
+    <label>Subject<select id="feedSubject"></select></label>
+    <label id="journalControl">Journal<select id="feedJournal"></select></label>
+    <label id="directorySearchControl" hidden>Find in list<input type="search" id="publicationSearch" autocomplete="off" placeholder="Search by name"></label>
+    <button id="followJournal" class="outline" hidden></button>
+  </div>
+  <div id="publisherScope" hidden><span id="publisherScopeName"></span> <button id="clearPublisher" class="textBtn" type="button">Clear publisher</button></div>
+  <div id="catalogueLink" hidden><a id="catalogueTarget" href="./catalog.html">Browse the full DOAJ journal catalogue</a></div>
+  <p id="feedCount" aria-live="polite"></p>
+  <div id="feedPapers"></div>
+  <button id="feedMore" class="outline" hidden>Show more papers</button>
+</section>
+<section id="discovery" aria-labelledby="mainTitle" hidden>
 <div class="banner"><canvas id="terrain" aria-hidden="true"></canvas><div class="heroText"><div class="kicker"><span></span> RESEARCH EXPLORER</div><h1 id="mainTitle">Geospatial literature</h1><p>Search journal articles across Earth science, geography, public health and GeoAI.</p></div>
 <form id="searchForm" role="search"><span class="glass" aria-hidden="true"></span><input id="query" type="search" required maxlength="320" aria-label="Search papers by topic, journal ISSN or DOI" placeholder="Search a topic, journal ISSN or DOI" autocomplete="off"><button class="primary" type="submit">Search indexes</button></form></div>
 <div class="topicrow topicBrowse"><label for="browseSubject">Explore a subject</label><select id="browseSubject"></select><button class="pill" id="findSubject" type="button">Search this subject</button></div>
 </section>
-<section id="resultView"><div class="workspace">
+<section id="resultView" hidden><div class="workspace">
 <aside aria-label="Search filters"><div class="between"><h2>Filters</h2><button class="textBtn" id="reset">Reset</button></div>
 <div class="subjectFilter"><label for="subjectFilter">Paper subjects</label><select id="subjectFilter"></select><div id="subjectChips" aria-label="Selected subject filters"></div>
 <div id="subjectModeBox" hidden><label for="subjectMode">Match selected subjects</label><select id="subjectMode"><option value="any">Any selected subject</option><option value="all">All selected subjects</option></select></div></div>

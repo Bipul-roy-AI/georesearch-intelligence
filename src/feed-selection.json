@@ -1,0 +1,95 @@
+{
+  "updated": null,
+  "papers": [
+    {
+      "date": "2026-11-27",
+      "doi": "10.5194/hess-30-7319-2026",
+      "title": "Causal drivers of Alpine flood variability from 1300 to 2005 revealed by climate time series analysis",
+      "authors": "Juan Carlos Pe�a-Rabad�n; Lothar Schulte; Josep Ramon Mir�-Cubells; Enric Casellas-Masana; Filipe Carvalho; Laura Barberia-Oivanen",
+      "journal": "Hydrology and Earth System Sciences",
+      "issns": [
+        "1607-7938"
+      ],
+      "source": "Publisher",
+      "subjects": [
+        "hydrology"
+      ],
+      "publisher": "Copernicus Publications"
+    },
+    {
+      "date": "2026-11-27",
+      "doi": "10.3390/ijgi15120541",
+      "title": "Opportunities and Limits of Open Data for Measuring and Profiling Destination Rail Connectivity: A Multi-Feed Pipeline Applied to Kosice (Slovakia)",
+      "authors": "Csaba Sidor; Branislav Krs�k; Lubom�r Strba",
+      "journal": "ISPRS International Journal of Geo-Information",
+      "issns": [
+        "2220-9964"
+      ],
+      "source": "Publisher",
+      "subjects": [
+        "gis"
+      ],
+      "publisher": "MDPI"
+    },
+    {
+      "date": "2026-11-26",
+      "doi": "10.3390/rs18234083",
+      "title": "Type-Resolved Landslide Modeling with PS-InSAR Deformation and Multi-Decadal Optical Surface Change",
+      "authors": "Muhammad Tayyib Riaz; Ming Peng; Adnanul Rehman; Muhammad Basharat; Hafeezur Rehman; Zain Ijaz; Quoc Bao Pham",
+      "journal": "Remote Sensing",
+      "issns": [
+        "2072-4292"
+      ],
+      "source": "Publisher",
+      "subjects": [
+        "sensing"
+      ],
+      "publisher": "MDPI"
+    },
+    {
+      "date": "2026-11-20",
+      "doi": "10.5194/nhess-26-5957-2026",
+      "title": "Numerical analysis of dynamics between debris flows and wave propagation using multi-layer shallow water equations",
+      "authors": "Seungjun Lee; Hyunuk An; Minseok Kim; Taeun Kang",
+      "journal": "Natural Hazards and Earth System Sciences",
+      "issns": [
+        "1684-9981"
+      ],
+      "source": "Publisher",
+      "subjects": [
+        "hydraulic-model"
+      ],
+      "publisher": "Copernicus Publications"
+    },
+    {
+      "date": "2026-11-16",
+      "doi": "10.5194/hess-30-7061-2026",
+      "title": "Testing the temporal and spatial transferability of a water balance model using a parameter learning approach",
+      "authors": "A. Degenne; F. Bourgin; C. Perrin; V. Andréassian",
+      "journal": "Hydrology and Earth System Sciences",
+      "issns": [
+        "1607-7938"
+      ],
+      "source": "Publisher",
+      "subjects": [
+        "hydro-model",
+        "hydrology"
+      ],
+      "publisher": "Copernicus Publications"
+    },
+    {
+      "date": "2026-11-03",
+      "doi": "10.1029/2026wr044494",
+      "title": "Assessing the Effects of Climate Change Projections on Water Fluxes and Streamwater NO₃–N in Lowland Catchments Using Isotope-Aided Water Quality Modeling",
+      "authors": "Jieyuan Hao; Doerthe Tetzlaff; Songjun Wu; Chris Soulsby",
+      "journal": "Water Resources Research",
+      "source": "Publisher",
+      "subjects": [
+        "ecohydrology",
+        "hydrology",
+        "hydro-model"
+      ],
+      "publisher": "American Geophysical Union / Wiley"
+    }
+  ]
+}
