@@ -5,11 +5,18 @@
 <main class="frame">
 <section id="feedView" aria-labelledby="feedTitle">
   <div class="feedHeading"><h1 id="feedTitle">Recent papers</h1><p id="feedUpdated" role="status"></p></div>
+  <div class="feedViews" role="group" aria-label="Browse the feed">
+    <button type="button" id="browsePapers" aria-pressed="true">Papers</button>
+    <button type="button" id="browseJournals" aria-pressed="false">Journals</button>
+    <button type="button" id="browsePublishers" aria-pressed="false">Publishers</button>
+  </div>
   <div class="feedControls">
     <label>Subject<select id="feedSubject"></select></label>
-    <label>Journal<select id="feedJournal"></select></label>
+    <label id="journalControl">Journal<select id="feedJournal"></select></label>
+    <label id="directorySearchControl" hidden>Find in list<input type="search" id="publicationSearch" autocomplete="off" placeholder="Search by name"></label>
     <button id="followJournal" class="outline" hidden></button>
   </div>
+  <div id="publisherScope" hidden><span id="publisherScopeName"></span> <button id="clearPublisher" class="textBtn" type="button">Clear publisher</button></div>
   <p id="feedCount" aria-live="polite"></p>
   <div id="feedPapers"></div>
   <button id="feedMore" class="outline" hidden>Show more papers</button>

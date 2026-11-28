@@ -12,6 +12,9 @@ function createJournalFeed({ node, button, link, load, store, isSaved, toggleSav
   subjectMenu.add(new Option('All subjects', ''));
   for (const topic of feedTopics) subjectMenu.add(new Option(topic.label, topic.id));
   let papers = [], status = '', shown = 25, requested = false;
+  let view = 'papers', publisher = null;
+  const viewButtons = { papers: get('browsePapers'), journals: get('browseJournals'), publishers: get('browsePublishers') };
+  const countLabel = (count, noun) => count + ' ' + noun + (count === 1 ? '' : 's');
 
   function setFeed(data) {
     if (!Array.isArray(data?.papers) || !data.papers.length) throw Error('Empty feed');
@@ -21,6 +24,7 @@ function createJournalFeed({ node, button, link, load, store, isSaved, toggleSav
     if (!next.length) throw Error('No journal records');
     papers = next.map(p => ({
       ...p, year: Number(p.date.slice(0,4)), journalKey: Atlas.norm(p.journal), inferredSubjects: p.subjects,
+      publisherKey: Atlas.norm(p.publisher) || '@unreported',
       sources: [p.source], publisherUrl: Atlas.doiLink(p.doi) || Atlas.url(p.publisherUrl)
     })).sort((a,b) => b.date.localeCompare(a.date) || a.title.localeCompare(b.title));
     status = data.updated ? 'Updated ' + formatDate(data.updated) : 'Selected papers from publishers';
@@ -30,9 +34,13 @@ function createJournalFeed({ node, button, link, load, store, isSaved, toggleSav
   function bySubject() {
     return subjectMenu.value ? papers.filter(p => p.subjects.includes(subjectMenu.value)) : papers;
   }
+  function scopedPapers() {
+    const subjectPapers = bySubject();
+    return publisher ? subjectPapers.filter(p => p.publisherKey === publisher.key) : subjectPapers;
+  }
   function updateJournals() {
     const current = journalMenu.value, names = new Map();
-    for (const p of bySubject()) if (!names.has(p.journalKey)) names.set(p.journalKey, p.journal);
+    for (const p of scopedPapers()) if (!names.has(p.journalKey)) names.set(p.journalKey, p.journal);
     journalMenu.replaceChildren();
     journalMenu.add(new Option('All journals', ''));
     if (follows.size || current === '@following') journalMenu.add(new Option('Followed journals', '@following'));
@@ -59,20 +67,83 @@ function createJournalFeed({ node, button, link, load, store, isSaved, toggleSav
     article.append(content, save);
     return article;
   }
+  function openView(next, scope = null, journal = '') {
+    view = next;
+    publisher = scope;
+    shown = 25;
+    get('publicationSearch').value = '';
+    updateJournals();
+    journalMenu.value = journal;
+    draw();
+  }
+  function drawDirectory() {
+    const journals = view === 'journals', entries = new Map();
+    for (const paper of scopedPapers()) {
+      const publisherName = paper.publisher?.trim() || 'Publisher unreported';
+      const key = journals ? paper.journalKey : paper.publisherKey;
+      if (!entries.has(key)) entries.set(key, {
+        key, name: journals ? paper.journal : publisherName, papers: 0, related: new Map()
+      });
+      const entry = entries.get(key);
+      entry.papers++;
+      entry.related.set(journals ? paper.publisherKey : paper.journalKey, journals ? publisherName : paper.journal);
+    }
+    const query = Atlas.norm(get('publicationSearch').value);
+    const matches = [...entries.values()].filter(entry => !query ||
+      Atlas.norm(entry.name).includes(query) || [...entry.related.values()].some(name => Atlas.norm(name).includes(query)));
+    matches.sort((a,b) => Number(a.key === '@unreported') - Number(b.key === '@unreported') || a.name.localeCompare(b.name));
+    const missing = !journals && matches.some(entry => entry.key === '@unreported');
+    get('feedCount').textContent = countLabel(matches.length - Number(missing), journals ? 'journal' : 'publisher') +
+      (missing ? ' · Includes papers with unreported publisher in a separate row' : '') +
+      ' · ' + countLabel(matches.reduce((n, entry) => n + entry.papers, 0), 'paper');
+    const list = get('feedPapers');
+    list.replaceChildren();
+    for (const entry of matches.slice(0, shown)) {
+      const row = node('article', undefined, 'publicationRow'), info = node('div');
+      const select = () => journals ? openView('papers', publisher, entry.key) : openView('journals', { key: entry.key, name: entry.name });
+      const name = button(entry.name, select, 'publicationName');
+      name.setAttribute('aria-label', (journals ? 'Open papers in ' : 'Browse journals from ') + entry.name);
+      const related = journals ? [...entry.related.values()].sort().join(' · ') : countLabel(entry.related.size, 'journal');
+      info.append(name, node('p', related + ' · ' + countLabel(entry.papers, 'paper'), 'publicationMeta'));
+      row.append(info);
+      if (!journals) {
+        const all = button('View papers', () => openView('papers', { key: entry.key, name: entry.name }), 'textBtn');
+        all.setAttribute('aria-label', 'View papers from ' + entry.name);
+        row.append(all);
+      }
+      list.append(row);
+    }
+    if (!matches.length) list.append(node('p', 'No matching entries. Try another name or subject.'));
+    get('feedMore').textContent = journals ? 'Show more journals' : 'Show more publishers';
+    get('feedMore').hidden = matches.length <= shown;
+  }
   function draw() {
+    const browsing = view !== 'papers';
+    for (const [key, control] of Object.entries(viewButtons)) control.setAttribute('aria-pressed', String(view === key));
+    get('feedTitle').textContent = browsing ? (view === 'journals' ? 'Journals' : 'Publishers') : 'Recent papers';
+    get('journalControl').hidden = browsing;
+    get('directorySearchControl').hidden = !browsing;
+    get('publicationSearch').placeholder = view === 'journals' ? 'Journal or publisher name' : 'Publisher or journal name';
+    get('publisherScope').hidden = !publisher;
+    get('publisherScopeName').textContent = publisher?.name || '';
+    get('feedUpdated').textContent = status;
     const journal = journalMenu.value, follow = get('followJournal');
-    follow.hidden = !journal || journal === '@following';
+    follow.hidden = browsing || !journal || journal === '@following';
+    if (browsing) { drawDirectory(); return; }
+    get('feedMore').textContent = 'Show more papers';
     follow.textContent = follows.has(journal) ? 'Unfollow journal' : 'Follow journal';
     follow.setAttribute('aria-pressed', String(follows.has(journal)));
-    const filtered = bySubject().filter(p => !journal || (journal === '@following' ? follows.has(p.journalKey) : p.journalKey === journal));
+    const filtered = scopedPapers().filter(p => !journal || (journal === '@following' ? follows.has(p.journalKey) : p.journalKey === journal));
     const journalCount = new Set(filtered.map(p => p.journalKey)).size;
-    get('feedUpdated').textContent = status;
     get('feedCount').textContent = filtered.length + (filtered.length === 1 ? ' paper' : ' papers') + ' · ' + journalCount + (journalCount === 1 ? ' journal' : ' journals');
     const list = get('feedPapers');
     list.replaceChildren(...filtered.slice(0, shown).map(row));
     if (!filtered.length) list.append(node('p', journal === '@following' ? 'Choose a journal and select Follow journal to add its papers here.' : 'No papers in this selection. Choose another subject or journal.'));
     get('feedMore').hidden = filtered.length <= shown;
   }
+  for (const [key, control] of Object.entries(viewButtons)) control.onclick = () => openView(key);
+  get('clearPublisher').onclick = () => openView(view, null, journalMenu.value);
+  get('publicationSearch').oninput = () => { shown = 25; drawDirectory(); };
   subjectMenu.onchange = () => { shown = 25; updateJournals(); draw(); };
   journalMenu.onchange = () => { shown = 25; draw(); };
   get('followJournal').onclick = () => {

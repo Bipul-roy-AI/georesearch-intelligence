@@ -44,6 +44,7 @@ jobs:
           node scripts/check-feed.cjs
           node scripts/refresh-feed.cjs
           node scripts/build.cjs --embed-feed
+          node scripts/check.cjs --directory
       - uses: actions/upload-artifact@v4
         with:
           name: Field-Atlas-feed-preview
