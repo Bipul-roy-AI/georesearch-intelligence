@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Journal catalogue · Field Atlas</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f8f6;color:#172c2c;font:1rem/1.5 "Segoe UI",Arial,sans-serif}
+main,header>div{max-width:960px;margin:auto;padding:0 20px}header{background:white;border-bottom:1px solid #d4dfdc}header>div{display:flex;align-items:center;justify-content:space-between;min-height:64px}
+a,button{color:#155f55}a{text-underline-offset:3px}.brand{font:600 1.55rem Georgia,serif;text-decoration:none}
+h1{font:normal clamp(2.5rem,6vw,4.7rem)/1.05 Georgia,serif;letter-spacing:-.045em;margin:48px 0 8px}
+#edition,.meta,#count{color:#526968;font-size:.94rem}nav{border-bottom:1px solid #bdcbc8;display:flex;gap:20px;margin-top:22px}button,input,select{font:inherit}button{cursor:pointer}
+nav button{padding:10px 2px;border:0;border-bottom:3px solid transparent;background:none;font-weight:600}nav button[aria-pressed=true]{border-color:#155f55}
+.controls{display:flex;flex-wrap:wrap;gap:14px;margin:20px 0}.controls label{display:grid;gap:4px;font-size:.9rem;font-weight:600}
+input,select,#more,#clear{padding:6px 10px;border:1px solid #aabdb5;border-radius:4px;background:white}input{min-width:min(300px,72vw)}
+article{border-top:1px solid #d4dfdc;padding:14px 0}article h2{margin:0;font:normal 1.35rem/1.3 Georgia,serif}.name{font:inherit;padding:0;color:#155f55;background:none;border:none;text-align:left}article h2 a,.name{text-decoration:none}article h2 a:hover,.name:hover{text-decoration:underline}article p{margin:3px 0}.meta a{margin-left:10px}#more{margin:10px 0 40px}button:focus-visible,a:focus-visible{outline:3px solid #db8e2b}
+</style>
+</head>
+<body>
+<header><div><a class="brand" href="./index.html">Field Atlas</a><a href="./index.html#feed">Recent papers</a></div></header>
+<main>
+<h1>Journal catalogue</h1>
+<p id="edition">Loading the Directory of Open Access Journals…</p>
+<nav aria-label="Browse catalogue"><button id="journals" aria-pressed="true">Journals</button><button id="publishers" aria-pressed="false">Publishers</button></nav>
+<div class="controls"><label>Subject<select id="subject"></select></label><label>Search the catalogue<input id="query" type="search" placeholder="Journal, publisher or ISSN"></label></div>
+<p id="scope" hidden><strong id="selected"></strong> <button id="clear">Clear publisher</button></p>
+<p id="count" role="status"></p><div id="list"></div><button id="more" hidden>Show more</button>
+</main>
+<script src="./catalog-data.js"></script>
+<script>
+const catalogTopics=[{"id":"gis","label":"GIS & spatial analysis","queries":["geographic information systems","geospatial analysis","GeoAI","spatial analysis","geoinformatics"]},{"id":"sensing","label":"Remote sensing","queries":["remote sensing","earth observation","satellite imagery","LiDAR mapping","synthetic aperture radar"]},{"id":"hydrology","label":"Hydrology","queries":["catchment hydrology","groundwater","streamflow","watershed hydrology"]},{"id":"ecohydrology","label":"Ecohydrology","queries":["ecohydrology","ecohydrological","vegetation water interactions","plant water relations"]},{"id":"hydro-model","label":"Hydrological modelling","queries":["hydrological modeling","rainfall runoff model","hydrological forecasting"]},{"id":"hydraulic-model","label":"Hydraulic modelling","queries":["hydraulic modelling flood","hydrodynamic modeling river","flood inundation model","river hydraulics"]}];
+(() => {
+  const el = id => document.getElementById(id);
+  const add = (tag, text, parent) => {
+    const child = document.createElement(tag);
+    if (text) child.textContent = text;
+    parent.append(child);
+    return child;
+  };
+  const data = window.FieldAtlasCatalogue;
+  if (!data?.journals?.length) {
+    el('edition').textContent = 'The catalogue is unavailable here. ';
+    const source = add('a','Open the DOAJ directory',el('edition'));
+    source.href = 'https://doaj.org/search/journals';
+    return;
+  }
+  const norm = value => String(value || '').normalize('NFKD').replace(/\p{M}/gu,'').toLowerCase().replace(/[^\p{L}\p{N}]+/gu,' ').trim();
+  const rows = data.journals.map(row => ({
+    ...row, key: norm(row.publisher) || '@unreported',
+    search: norm([row.title,row.publisher,...row.issns,...row.issns.map(i => i.replaceAll('-',''))].join(' '))
+  })).sort((a,b) => a.title.localeCompare(b.title));
+  const count = (n, one) => n.toLocaleString('en-GB') + ' ' + one + (n === 1 ? '' : 's');
+  const external = (text, url, parent) => {
+    if (!/^https?:\/\//i.test(url || '')) return add('span',text,parent);
+    const a = add('a',text,parent); a.href=url; a.target='_blank'; a.rel='noopener noreferrer'; return a;
+  };
+  const source = el('edition');
+  source.textContent = '';
+  external('Directory of Open Access Journals','https://doaj.org/docs/journal-csv',source);
+  source.append(document.createTextNode(' · Catalogue retrieved ' + data.retrieved));
+  el('subject').add(new Option('All fields',''));
+  el('subject').add(new Option('All Field Atlas subjects','@all'));
+  for (const topic of catalogTopics) el('subject').add(new Option(topic.label,topic.id));
+  let view = location.hash === '#publishers' ? 'publishers' : 'journals';
+  let scope = null, limit = 50;
+  function render() {
+    const q = norm(el('query').value), subject = el('subject').value;
+    const filtered = rows.filter(j => (!scope || j.key === scope.key) && (!q || j.search.includes(q)) &&
+      (!subject || (subject === '@all' ? j.subjects.length > 0 : j.subjects.includes(subject))));
+    const publishers = new Map();
+    for (const j of filtered) {
+      if (!publishers.has(j.key)) publishers.set(j.key,{key:j.key, name:j.publisher || 'Publisher unreported', total:0});
+      publishers.get(j.key).total++;
+    }
+    const grouped = view === 'publishers';
+    const entries = grouped ? [...publishers.values()].sort((a,b) => a.name.localeCompare(b.name)) : filtered;
+    el('count').textContent = count(filtered.length,'journal') + ' · ' + count(publishers.size - Number(publishers.has('@unreported')),'named publisher');
+    el('scope').hidden = !scope; el('selected').textContent = scope?.name || '';
+    el('journals').setAttribute('aria-pressed',String(!grouped));el('publishers').setAttribute('aria-pressed',String(grouped));
+    const list = el('list'); list.replaceChildren();
+    for (const entry of entries.slice(0,limit)) {
+      const article = add('article','',list), h = add('h2','',article);
+      if (grouped) {
+        const b = add('button',entry.name,h); b.className='name';
+        b.onclick = () => { scope=entry; view='journals'; el('query').value=''; limit=50; render(); };
+        add('p',count(entry.total,'journal'),article).className='meta';
+      } else {
+        external(entry.title,entry.url || entry.record,h);
+        const meta = add('p',[entry.publisher || 'Publisher unreported',entry.issns.length ? 'ISSN ' + entry.issns.join(' / ') : ''].filter(Boolean).join(' · '),article);
+        meta.className='meta'; if (entry.record) external('DOAJ record',entry.record,meta);
+      }
+    }
+    if (!entries.length) add('p','No matching entries. Try another subject or search term.',list);
+    el('more').hidden = entries.length <= limit;
+  }
+  for (const mode of ['journals','publishers']) el(mode).onclick = () => { view=mode; scope=null; limit=50; render(); };
+  el('clear').onclick=()=>{scope=null;limit=50;render();}; el('more').onclick=()=>{limit+=50;render();};
+  el('subject').onchange=el('query').oninput=()=>{limit=50;render();};
+  render();
+})();
+
+</script>
+</body></html>
